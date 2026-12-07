@@ -1,10 +1,10 @@
-# obs-modern-tv
+# Schnusky Modern TV for OBS
 
 *Modern TV effects for OBS: digital glitches, a light trace, a black hole, a spreading fungus and digital rain.*
 
 Shaders para **OBS Studio** con efectos de la televisión y el streaming de hoy: señal digital que se rompe, un trazo de luz para títulos, un agujero negro de película, un hongo que invade la pantalla y lluvia digital.
 
-Es la colección hermana de [obs-retro-tv](https://github.com/hjmeneses/obs-retro-tv), que va de los efectos de los 60.
+Es la colección hermana de [Schnusky Retro TV](https://github.com/hjmeneses/schnusky-retro-tv), que va de los efectos de los 60.
 
 *[English below](#english)*
 
@@ -31,7 +31,7 @@ Es la colección hermana de [obs-retro-tv](https://github.com/hjmeneses/obs-retr
 3. Activa **Load shader text from file** y elige el archivo `.shader`.
 4. Ajusta los parámetros.
 
-Con [Shader Dock](https://github.com/hjmeneses/shader-dock) (plugin) u [obs-shader-dock](https://github.com/hjmeneses/obs-shader-dock) (de navegador) los controlas desde un dock: encender y apagar el glitch y Gargantúa, o disparar el trazo de luz con ▶.
+Con [Shader Dock](https://github.com/hjmeneses/shader-dock) (plugin) u [Schnusky Shader Dock](https://github.com/hjmeneses/schnusky-shader-dock) (de navegador) los controlas desde un dock: encender y apagar el glitch y Gargantúa, o disparar el trazo de luz con ▶.
 
 ## Glitch digital (`glitch.shader`)
 
@@ -206,7 +206,7 @@ Falta probarlos en una Mac; si algo se ve distinto ahí, abre un issue.
 
 Shaders for **OBS Studio** with today's TV and streaming effects: a digital signal that breaks up, a light trace for titles, a movie black hole, a fungus that takes over the screen and digital rain.
 
-It is the sister collection of [obs-retro-tv](https://github.com/hjmeneses/obs-retro-tv), which covers 1960s effects.
+It is the sister collection of [Schnusky Retro TV](https://github.com/hjmeneses/schnusky-retro-tv), which covers 1960s effects.
 
 ### Requirements
 
@@ -233,7 +233,7 @@ English versions, with English labels and comments, are in the [`en/`](en) folde
 3. Turn on **Load shader text from file** and pick the `.shader` file.
 4. Adjust the parameters.
 
-With [Shader Dock](https://github.com/hjmeneses/shader-dock) (plugin) or [obs-shader-dock](https://github.com/hjmeneses/obs-shader-dock) (browser) you control them from a dock: switch the glitch and Gargantua on and off, or fire the light trace with ▶.
+With [Shader Dock](https://github.com/hjmeneses/shader-dock) (plugin) or [Schnusky Shader Dock](https://github.com/hjmeneses/schnusky-shader-dock) (browser) you control them from a dock: switch the glitch and Gargantua on and off, or fire the light trace with ▶.
 
 ### Digital glitch (`en/glitch.shader`)
 

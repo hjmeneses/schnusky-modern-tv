@@ -127,7 +127,7 @@ Para ahorrar más, la fuente de color puede ser más chica (por ejemplo 1440×81
 
 - Filtro **User-defined shader** con *Load shader text from file*, sobre una fuente de color negra o una escena vacía. En modo escena, sobre la escena o el grupo que se quiere deformar.
 - Los sliders cambian en vivo sin parpadeo ni reinicio; al duplicar la escena se conservan los parámetros (lo hace OBS).
-- Se registra en `shaders.js` de [obs-shader-dock](https://github.com/hjmeneses/obs-shader-dock) (y de ahí en [Shader Dock](https://github.com/hjmeneses/shader-dock)) como efecto continuo, con el nombre *Gargantúa*.
+- Se registra en `shaders.js` de [Schnusky Shader Dock](https://github.com/hjmeneses/schnusky-shader-dock) (y de ahí en [Shader Dock](https://github.com/hjmeneses/shader-dock)) como efecto continuo, con el nombre *Gargantúa*.
 
 ## 10. Criterios de aceptación
 
