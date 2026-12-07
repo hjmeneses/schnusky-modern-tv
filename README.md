@@ -1,8 +1,8 @@
 # obs-modern-tv
 
-*Modern TV effects for OBS: digital glitches, a light trace, a black hole, and more to come.*
+*Modern TV effects for OBS: digital glitches, a light trace, a black hole, a spreading fungus and digital rain.*
 
-Shaders para **OBS Studio** con efectos de la televisión y el streaming de hoy: señal digital que se rompe, un trazo de luz para títulos y un agujero negro de película.
+Shaders para **OBS Studio** con efectos de la televisión y el streaming de hoy: señal digital que se rompe, un trazo de luz para títulos, un agujero negro de película, un hongo que invade la pantalla y lluvia digital.
 
 Es la colección hermana de [obs-retro-tv](https://github.com/hjmeneses/obs-retro-tv), que va de los efectos de los 60.
 
@@ -150,6 +150,8 @@ Es un filtro de secuencia como los títulos: en bucle crece, se queda y se retir
 
 ## Lluvia digital (`lluvia-digital.shader`)
 
+![Lluvia digital: lluvia clásica (estilo 1999) sobre una fuente de color negra, y Revela la imagen sobre la foto de Gargantúa](images/lluvia-digital.jpg)
+
 Tiene dos estilos **Película**, *1999 (títulos de apertura)* y *2003 (Reloaded / Revolutions)*, que reproducen el efecto siguiendo el análisis de [Rezmason/matrix](https://github.com/Rezmason/matrix) (MIT), el mismo que tomaron sus versiones `operator` y `classic`:
 
 - **Los caracteres no se mueven.** Lo que cae es una onda de luz con forma de diente de sierra, que se estira y se encoge (*wobble*) en cada columna. Por eso las estelas tienen largos distintos y nunca dejan columnas vacías al azar.
@@ -202,7 +204,9 @@ Falta probarlos en una Mac; si algo se ve distinto ahí, abre un issue.
 
 ## English
 
-Shaders for **OBS Studio** with today's TV and streaming effects: a broken digital signal, a light trace for titles and a movie-style black hole. Sister collection of [obs-retro-tv](https://github.com/hjmeneses/obs-retro-tv).
+Shaders for **OBS Studio** with today's TV and streaming effects: a digital signal that breaks up, a light trace for titles, a movie black hole, a fungus that takes over the screen and digital rain.
+
+It is the sister collection of [obs-retro-tv](https://github.com/hjmeneses/obs-retro-tv), which covers 1960s effects.
 
 ### Requirements
 
@@ -211,28 +215,184 @@ Shaders for **OBS Studio** with today's TV and streaming effects: a broken digit
 
 ### Shaders
 
-| File | What it does |
-|---|---|
-| `en/glitch.shader` | Your scene glitches on its own, as if the stream were being hacked: small glitches every 10–30 s and a full-scene glitch every 30–60 s, at random times. |
-| `en/light-trace.shader` | A line of light with a white core and a colored glow runs along the outline of a text or logo, in the style of "light saber" plugins. |
-| `en/gargantua.shader` | A real-time black hole with an accretion disk, inspired by the one in *Interstellar*: each pixel's ray really bends around the black hole. |
-| `en/fungus.shader` | A fungus (mycelium) that grows over the scene with branching threads, inspired by show intros where the fungus takes over the screen (*The Last of Us*). |
-| `en/fungus-transition.shader` | The same fungus as a **scene transition**: it covers the current scene, switches to the new one and pulls back to its origin. Add it under **Scene Transitions → + → User-defined shader**. |
-| `en/digital-rain.shader` | Columns of falling characters: the classic green code rain, or a rain that reveals the image underneath. |
+English versions, with English labels and comments, are in the [`en/`](en) folder; the Spanish originals are in the root, with the same code.
 
-The English versions, with English labels and comments, are in the [`en/`](en) folder; the Spanish originals are in the root.
+| File (English / Spanish) | What it does |
+|---|---|
+| `en/glitch.shader` / `glitch.shader` | The scene breaks up on its own, as if the stream were being hacked: small glitches every 10–30 s and a full one every 30–60 s, at random times. |
+| `en/light-trace.shader` / `trazo-de-luz.shader` | A line of light with a white core and a glow runs along the outline of a text or logo, in the style of "light saber" plugins. |
+| `en/gargantua.shader` / `gargantua.shader` | A real-time black hole with an accretion disk, inspired by the one in *Interstellar*: each pixel's ray really bends around the black hole. |
+| `en/fungus.shader` / `hongo.shader` | A fungus (mycelium) that grows over the scene with branching threads, inspired by the intros where the fungus takes over the screen (*The Last of Us*). |
+| `en/fungus-transition.shader` / `hongo-transicion.shader` | The same fungus as a **scene transition**: it covers the current scene, switches to the new one and pulls back to its origin. |
+| `en/digital-rain.shader` / `lluvia-digital.shader` | Columns of falling characters: the classic green code rain, or a rain that reveals the image underneath. |
 
 ### Installation
 
-In OBS, right-click the scene or source → **Filters** → **+** → **User-defined shader**, enable **Load shader text from file** and pick the `.shader` file. With [Shader Dock](https://github.com/hjmeneses/shader-dock) (plugin) or [obs-shader-dock](https://github.com/hjmeneses/obs-shader-dock) (browser) you control them from a dock: switch the glitch and Gargantua on and off, or fire the light trace with ▶.
+1. Download the `.shader` files (or clone the repo).
+2. In OBS, right-click the scene or source → **Filters** → **+** → **User-defined shader**.
+3. Turn on **Load shader text from file** and pick the `.shader` file.
+4. Adjust the parameters.
 
-**Glitch**: apply it to the whole scene (or to one source). Set *Mode* to one of the *Test* options to loop a glitch while you tune it. The gap between two glitches always stays within the configured range, however long you are live. Use a different *Seed* on each scene so they don't all glitch together.
+With [Shader Dock](https://github.com/hjmeneses/shader-dock) (plugin) or [obs-shader-dock](https://github.com/hjmeneses/obs-shader-dock) (browser) you control them from a dock: switch the glitch and Gargantua on and off, or fire the light trace with ▶.
 
-**Light trace**: apply it to a text, logo or image with transparency, and give the glow room with the filter's *Expand* options. It is a sequence (Progress 0–100, or loop): the light runs along the outline over 0–70, the outline stays lit until 80, then fades. Modes: *Sweep* (straight line), *Spin* (the light runs around the outside of the title like on a track, over a dimly lit outline), *Electric* (random flickering stretches) and *Radar* (once around at a constant angular speed). The source can appear behind the light, stay visible, or be hidden. This shader sweeps the image; for a light that follows each outline in order, letter by letter including the holes, use the [Light Trace](https://github.com/hjmeneses/light-trace) plugin.
+### Digital glitch (`en/glitch.shader`)
 
-**Gargantua**: with *Background: Stars*, apply it to a black color source (or an empty scene); it ignores the input image. With *Background: Scene*, apply it to a scene or group and the lensing warps it: it stretches around the black hole, shows up inverted next to the shadow (the image from the other side), and whatever is behind the black hole forms the Einstein ring. Where the lensing does not reach, the scene comes out unchanged. Turn *Show disk* off to keep only the warp, and use *Position X/Y* to place it anywhere or animate it across the scene. Each pixel traces a ray that bends around the black hole like a photon in Schwarzschild spacetime, so the far side of the disk shows above and below the shadow. The side moving towards you is brighter and whiter (Doppler), and the photon ring takes the same color and the disk's streaks. The center stays pure black. Parameters: background, position X/Y, show disk, black hole radius, disk inner/outer radius and thickness, camera inclination, rotation speed, Doppler, gravitational lensing (0 = straight light, 1 = full physics), lensing reach, disk brightness, glow, star density, exposure, and quality (32/64/128 ray steps; 64 takes about 2.7 ms of GPU at 1080p on a laptop GTX 1650 Ti). The full spec and its acceptance criteria are in [`docs/gargantua-spec.md`](docs/gargantua-spec.md), and [`tools/gargantua_tests.py`](tools/gargantua_tests.py) checks them against OBS over obs-websocket.
+![Clean scene, small glitch, clean again and full glitch](images/glitch.gif)
 
-**Digital rain**: two **Film** styles, *1999 (opening titles)* and *2003 (Reloaded / Revolutions)*, reproduce the effect following the analysis in [Rezmason/matrix](https://github.com/Rezmason/matrix) (MIT), as in its `operator` and `classic` versions: the characters stay still while a sawtooth wave of light, stretched by a *wobble*, runs down each column; the brightness plus bloom goes through the film's palette; the head has its own color; glyphs change at random without speeding up at the head; the grid matches the film (108 columns with cells 1.35 times taller and cropped, enlarged glyphs in 1999; 80 square columns in 2003); and 1999 has box ripples. The bloom needs no extra passes. The **Free** style uses the other settings: columns of characters fall cell by cell. The head comes down almost white, like freshly lit phosphor, and the trail turns green and fades. By default it uses the film's classic glyphs (1999, *Reloaded*, *Revolutions*) as reconstructed by Jeremy Sachs in [Rezmason/matrix](https://github.com/Rezmason/matrix) (MIT); it also has half-width katakana and digits from [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) (OFL) and a *Random strokes* set of made-up symbols. All of them are stored in the shader as bitmaps by [`tools/rain_glyphs.py`](tools/rain_glyphs.py), so no extra files are needed. They change now and then, faster at the head. Up to three depth layers: the ones at the back are smaller, slower, dimmer and blurred. *Classic rain* draws green characters over black: on a black color source you only see the rain, *Transparent background* lets you put it over something else, and *Background image* shows the source dimmed behind it. *Reveal the image* builds the image out of characters: each one takes the image's color and brightness in its cell (*Characters always visible* sets the minimum), and the rain lights them up as it passes. With *Reveal* at 0 the image shows only inside the characters; at 1 the trail shows the whole image. On a source with transparency (a logo, a text) the rain only falls on the source.
+<sub>Approximate simulation of the shader on a sample scene: a small glitch and then a full one. Live, they come at random every 10–30 s and every 30–60 s.</sub>
+
+Apply it to the whole **scene** (or to one source, if you only want that one to break).
+
+| Type | How often | What happens |
+|---|---|---|
+| Small | 10–30 s, at random | Two or three jolts: shifted horizontal stripes, RGB split, a block out of place |
+| Full | 30–60 s, at random | The whole scene falls apart: vertical jumps, pixelation, blocks with damaged colours, noise lines, blackouts and flashes. Then it recovers |
+
+The gap between two glitches in a row always stays within the range, even after hours live. The first one of each type can come sooner, because it is counted from when the filter turns on. If a small one lands during the full one, the full one wins. Outside the glitches the image passes through unchanged.
+
+| Parameter | Effect |
+|---|---|
+| Mode | *Normal (random)*, or *Test small / full glitch* in a loop to tune it without waiting |
+| Small glitches / Full glitch | Turns each type on or off |
+| Minimum / maximum between glitches | The range of seconds between one glitch and the next |
+| Duration / Strength | How long each glitch lasts and how strong it is |
+| RGB split | How far the colour channels separate |
+| Block size | Size of the damaged-compression blocks |
+| Glitch changes per second | How "jumpy" the glitch moves |
+| Seed | Changes the timing pattern. Use a different one on each scene so they do not all break at once |
+
+The count starts when the filter turns on: reloading the shader or restarting OBS starts it from zero.
+
+### Light trace (`en/light-trace.shader`)
+
+![Light trace: the outline lights up with the source hidden, the source appears behind the light, and electric mode](images/trazo-de-luz.png)
+
+<sub>Captures of the shader in OBS: sweep with the source hidden, sweep with the source appearing behind the light, and electric mode.</sub>
+
+Apply it to a **text, logo or image source with transparency**. Since the glow spills out of the source, give it room with *Expand Left/Right/Top/Bottom* in the filter options.
+
+It is a sequence (Progress from 0 to 100, or looping). The light runs along the outline during 0–70, the outline stays lit until 80 and then it fades.
+
+| Parameter | Effect |
+|---|---|
+| Mode | *Sweep*: the light crosses in a straight line. *Spin*: the light goes around the outside of the title, like on a track (along the top, down one end, back along the bottom), with the outline already dimly lit. *Electric*: stretches that switch on and off at random. *Radar*: one turn at a constant angular speed (on a wide title it lingers in the middle and flies at the ends) |
+| Direction | Angle of the sweep (0 = left to right, 90 = top to bottom) or starting point of the spin or the radar |
+| Source | Appears behind the trace, always visible, or hidden (trace only) |
+| Outline from | Transparency, or brightness for logos on black |
+| Core colour / Glow colour | The centre of the line and the halo |
+| Core width, glow reach and strength | Width of the core, how far the glow reaches and how strong it is |
+| Trail length / Glow left behind | How long the tail of light lasts and how much the outline glows afterwards |
+| Trace jitter, energy speed, flicker | The trembling of the trace, like electricity or fire |
+
+> This shader sweeps the image. If you want the light to follow each outline in order, letter by letter and with its holes, use the [Light Trace](https://github.com/hjmeneses/light-trace) plugin.
+
+### Gargantua — black hole (`en/gargantua.shader`)
+
+![Gargantua: black hole with accretion disk, the left side brighter from Doppler](images/gargantua.jpg)
+
+<sub>Capture of the shader in OBS at 1080p.</sub>
+
+It has two modes:
+
+- **Background: Stars.** Apply it to a **black colour source** (or an empty scene); it does not use the input image.
+- **Background: Scene.** Apply it to a **scene or group** and the lens warps it: it stretches around the black hole, an inverted copy appears next to the shadow (the image from the other side), and whatever is behind the black hole forms the Einstein ring. Where the lens does not reach, the scene comes out identical. With *Show disk* off only the distortion remains; with *Position X/Y* you put it wherever you want, or animate it across the scene.
+
+Each pixel casts a ray that bends around the black hole with the acceleration of a photon in Schwarzschild spacetime, so the far side of the disk appears above and below the shadow. The side coming toward you is brighter and whiter (Doppler), and the photon ring takes that same colour and the streaks of the disk. The centre stays pure black.
+
+| Parameter | Effect |
+|---|---|
+| Background | *Stars*, or *Scene*: the lens warps the image you apply the filter to |
+| Position X / Y | Where the black hole goes (0 = centre) |
+| Show disk | Off: no disk, ring or glow, only the shadow and the lens |
+| Black hole radius | Size of the shadow on screen |
+| Disk: inner / outer radius | Where the disk starts and ends, in black hole radii |
+| Disk: thickness | How opaque the disk is |
+| Camera inclination | Degrees above the disk plane: low = the top arc almost vertical |
+| Rotation speed | How fast the disk turns |
+| Doppler | Difference in brightness and colour between the approaching side and the receding one |
+| Gravitational lensing | 0 = no bending of light, 1 = full physics |
+| Lensing reach | How far the warping of the background reaches: low = only next to the black hole |
+| Disk brightness / Glow / Exposure | Brightness of the disk, glow around it and final exposure |
+| Star density | Background stars (0 = no stars) |
+| Quality (ray steps) | 32, 64 or 128 steps. 64 takes about 2.7 ms of GPU at 1080p on a laptop GTX 1650 Ti |
+
+The full spec and its acceptance criteria are in [`docs/gargantua-spec.md`](docs/gargantua-spec.md); [`tools/gargantua_tests.py`](tools/gargantua_tests.py) checks them against OBS over obs-websocket.
+
+### Fungus (`en/fungus.shader`, `en/fungus-transition.shader`)
+
+![Fungus: ochre threads born behind a test title, spreading over a black background](images/hongo.jpg)
+
+<sub>Capture of the shader in OBS halfway through the growth, with *Behind the image* on a test title.</sub>
+
+The fungus is born at a point (the centre by default) or at the origin you pick and spreads with threads that wind and branch out. The thick ones lead and the thin ones fill in behind, so it looks like it is branching; the tips glow where it is still advancing. Behind the front a dark, textured body closes in, and whatever is about to be covered darkens a little. It keeps no state: everything comes from fractal noise every frame, so you can move the *Progress* back and forth.
+
+It is a sequence filter like the titles: in a loop it grows, stays and pulls back; with the loop off you drive it with *Progress* (or from the dock). On a **black colour source** you see only the fungus.
+
+**As an intro, behind a title:** put the logo or the text alone in a scene (with no background), apply the filter to that scene with *Behind the image* and set *Position X/Y* at the centre of the logo. The fungus is born hidden behind the title and opens outward; the title stays on top. Put that scene over a black background, or leave *Fill between veins* high so the fungus itself darkens everything.
+
+**As a transition:** **Scene Transitions** → **+** → **User-defined shader** → **Load shader text from file** → `en/fungus-transition.shader`. It grows until it covers everything, switches scenes while covered and pulls back to its origin. *Covered time in the middle* is how long it stays covered halfway.
+
+| Parameter | Effect |
+|---|---|
+| Play in a loop / Duration / Progress | Same as the other sequence filters (filter only) |
+| Pull back at the end of the loop | In a loop: after covering, it pulls back to the origin (filter only) |
+| Origin | *Point* (with Position X/Y), *Random points*, *From the edges* or *From the bottom* |
+| Position X / Y | Where the fungus is born with *Point* (0 = centre) |
+| Behind the image | The source stays on top of the fungus, like a logo (filter only) |
+| Number of points | How many colonies with *Random points* (1–8); where they meet, their threads cross |
+| Vein size | Scale of the threads, in % of the height |
+| Fine branches | How many octaves of fine threads are drawn |
+| Fill between veins | How opaque the body between the threads is (filter only; the transition always covers everything) |
+| Body color / Vein color / Tip color | Ochres on dark brown by default |
+| Tip glow | Glow where the fungus is still growing |
+| Stain ahead of the front | How much the scene darkens just before the fungus arrives |
+| Covered time in the middle | Transition only: how long the screen stays covered halfway |
+| Motion | The threads breathe and the fungus drifts slowly (0 = still) |
+| Variation (seed) | A different pattern and different point positions |
+
+### Digital rain (`en/digital-rain.shader`)
+
+![Digital rain: classic rain (1999 style) on a black color source, and Reveal the image over the Gargantua picture](images/lluvia-digital.jpg)
+
+It has two **Film** styles, *1999 (opening titles)* and *2003 (Reloaded / Revolutions)*, which reproduce the effect following the analysis in [Rezmason/matrix](https://github.com/Rezmason/matrix) (MIT), the same one its `operator` and `classic` versions are built on:
+
+- **The characters do not move.** What falls is a sawtooth-shaped wave of light, which stretches and shrinks (*wobble*) in each column. That is why the trails have different lengths and never leave columns empty at random.
+- **The colour comes from a palette:** the brightness, with the bloom already added, goes through the film's palette (black, green and white). It is not a multiplied green. In 1999 all characters have the same brightness and only the head stands out; in 2003 there is a gradient.
+- **The head** is the cell where the wave jumps, and it has its own colour: mint in 1999, almost white in 2003.
+- **The characters change at random** every ~1.7 s in jumps (1999) or every ~0.56 s (2003), without speeding up at the head.
+- **The grid** has 108 columns with cells 1.35 times taller and enlarged glyphs with cropped edges (1999), or 80 square columns (2003).
+- **Box ripples (1999):** a frame of light that opens from a random point every ~10 s.
+
+The bloom needs no extra passes: the small scales come from the soft edge of each glyph and the large ones from adding up the neighbouring cells with gaussians.
+
+The **Free** style uses the settings below: columns of characters falling from cell to cell. The head comes down almost white, like freshly lit phosphor, and the trail turns green and fades. The characters are half-width katakana (some mirrored) and digits, and they change on their own now and then; faster at the head. Each column has two drops with their own speed, and up to three depth layers: the ones at the back are smaller, slower, dimmer and blurred.
+
+By default it uses the classic glyphs from the film (1999, *Reloaded*, *Revolutions*), as reconstructed by Jeremy Sachs in [Rezmason/matrix](https://github.com/Rezmason/matrix) (MIT) from promotional material of the time. It also has katakana and digits from [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) (OFL licence) and a *Random strokes* set: made-up symbols from no alphabet. They are all stored inside the shader as bitmaps (12×12 for the film ones, 8×12 for Noto), so no separate files are needed. [`tools/rain_glyphs.py`](tools/rain_glyphs.py) generates them from `Matrix-Code.ttf` (in Rezmason/matrix's `assets/`) and from Noto Sans JP.
+
+- **Classic rain:** green characters on black. On a **black colour source** you see only the rain; with *Transparent background* you can put it over something else, and with *Background image* the source shows dimmed behind.
+- **Reveal the image:** the image is built out of characters. Each character takes the colour and brightness of the image in its cell, and the rain lights them up as it passes. With *Reveal* at 0 the image shows only inside the characters; at 1 the trail shows the whole image. On a source with transparency (a logo, a text) the rain falls only on the source.
+
+| Parameter | Effect |
+|---|---|
+| Mode | *Classic rain* or *Reveal the image* |
+| Style | *Film 1999*, *Film 2003* or *Free* |
+| Film: character size / speed / glow | Film styles only: 1 = as in the film |
+| Film 1999: box ripples | Turns the box ripples on or off |
+| Characters | *Film* (default), *Katakana and digits*, *Katakana only*, *Digits only* or *Random strokes* |
+| Mirrored katakana | Flips some Noto katakana at random (the film ones already come mirrored) |
+| Depth layers | 1 to 3; the ones at the back are smaller, slower, dimmer and blurred |
+| Character size | Height of each cell of the front layer, in % of the source height |
+| Speed / Trail length | Cells per second (each column varies around that value) and how many cells the trail lasts |
+| Rain density | How often each column falls again |
+| Character changes | How many times per second each character changes (0 = fixed) |
+| Stroke width / Glow | Thickness of the characters and the glow around them |
+| Rain color / Head color | Green and almost white by default |
+| Head phosphor glow | Over how many cells the head goes from white to green |
+| Reveal / Tint | *Reveal the image* only: how much of the cell shows the image, and how much it is tinted with the rain colour |
+| Characters always visible | *Reveal the image* only: minimum brightness of every cell. That way the whole image stays built out of characters (light areas with bright characters) and the rain lights it up as it passes. At 0, the image only appears where the rain passes |
+| Background image | The source dimmed behind the rain (0 = black) |
+| Transparent background | Without the black: only the rain (and the background image, if you raise it) |
+| Variation (seed) | Other speeds, other characters |
 
 ### macOS and Linux
 
